@@ -44,7 +44,6 @@ Planowana struktura katalogów:
 TutorFlow/
 ├── frontend/          # Aplikacja Vue.js
 ├── backend/           # REST API – Node.js + Express.js
-├── database/          # Schemat bazy danych i migracje SQL
 ├── compose.yaml       # Konfiguracja Docker Compose
 └── README.md
 ```
@@ -59,7 +58,7 @@ TutorFlow/
 
 ## Zespół
 
-Projekt realizowany w ramach przedmiotu **Bazy Danych** przez czteroosobowy zespół studentów.
+Projekt realizowany w ramach przedmiotu **Bazy Danych** przez pięciosobowy zespół studentów.
 
 ## Status projektu
 
