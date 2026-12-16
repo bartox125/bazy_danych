@@ -27,7 +27,7 @@ services:
     environment:
       NODE_ENV: development
       PORT: 3000
-      DB_HOST: DB
+      DB_HOST: db
       DB_PORT: 5432
       DB_USER: ${POSTGRES_USER}
       DB_PASSWORD: ${POSTGRES_PASSWORD}

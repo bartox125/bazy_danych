@@ -1,0 +1,97 @@
+@startuml schemat-bazy
+title TutorFlow – schemat bazy danych (PostgreSQL)
+
+hide circle
+hide <<table>> stereotype
+skinparam dpi 150
+skinparam shadowing false
+skinparam nodesep 70
+skinparam ranksep 80
+skinparam defaultFontName DejaVu Sans
+skinparam class {
+  BackgroundColor #FFFFFF
+  HeaderBackgroundColor #DCEBE4
+  BorderColor #2F6B57
+  ArrowColor #444444
+}
+
+class users <<table>> {
+  {field} <b>id</b> : INT <<PK>>
+  {field} email : TEXT <<unique>>
+  {field} password_hash : TEXT
+  {field} first_name : TEXT
+  {field} last_name : TEXT
+  {field} role : TEXT
+  {field} balance : NUMERIC(10,2)
+  ..
+  {field} role: student | tutor
+  {field} balance >= 0
+}
+
+class subjects <<table>> {
+  {field} <b>id</b> : INT <<PK>>
+  {field} name : TEXT <<unique>>
+}
+
+class tutor_subjects <<table>> {
+  {field} <b>tutor_id</b> : INT <<PK, FK>>
+  {field} <b>subject_id</b> : INT <<PK, FK>>
+  {field} hourly_rate : NUMERIC(10,2)
+  ..
+  {field} hourly_rate > 0
+}
+
+class availability <<table>> {
+  {field} <b>id</b> : INT <<PK>>
+  {field} tutor_id : INT <<FK>>
+  {field} weekday : SMALLINT
+  {field} start_time : TIME
+  ..
+  {field} weekday: 1–7
+  {field} unique (tutor_id, weekday, start_time)
+}
+
+class schedule <<table>> {
+  {field} <b>id</b> : INT <<PK>>
+  {field} tutor_id : INT <<FK>>
+  {field} availability_id : INT [0..1] <<FK>>
+  {field} starts_at : TIMESTAMPTZ
+  {field} status : TEXT
+  {field} student_id : INT [0..1] <<FK>>
+  {field} subject_id : INT [0..1] <<FK>>
+  {field} price : NUMERIC(10,2) [0..1]
+  {field} booked_at : TIMESTAMPTZ [0..1]
+  {field} cancelled_at : TIMESTAMPTZ [0..1]
+  {field} cancelled_by : INT [0..1] <<FK>>
+  ..
+  {field} status: free | booked | completed | cancelled
+  {field} unique (tutor_id, starts_at), gdy status inny niż cancelled
+}
+
+class payments <<table>> {
+  {field} <b>id</b> : BIGINT <<PK>>
+  {field} user_id : INT <<FK>>
+  {field} type : TEXT
+  {field} amount : NUMERIC(10,2)
+  {field} schedule_id : INT [0..1] <<FK>>
+  {field} created_at : TIMESTAMPTZ
+  ..
+  {field} type: deposit | charge | refund
+  {field} charge ujemne, deposit i refund dodatnie
+  {field} unique (schedule_id, type)
+}
+
+users "1" -- "0..*" tutor_subjects : uczy (tutor_id) >
+subjects "1" -- "0..*" tutor_subjects : dotyczy >
+users "1" -- "0..*" availability : ustala (tutor_id) >
+users "1" -- "0..*" payments : ma operacje (user_id) >
+
+users "1" -- "0..*" schedule : prowadzi (tutor_id) >
+users "0..1" -- "0..*" schedule : rezerwuje (student_id) >
+users "0..1" -- "0..*" schedule : odwołuje (cancelled_by) >
+
+tutor_subjects "0..1" -- "0..*" schedule : (tutor_id, subject_id) >
+availability "0..1" -- "0..*" schedule : generuje >
+schedule "0..1" -- "0..2" payments : rozliczana przez >
+
+@enduml

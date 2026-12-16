@@ -1,0 +1,10 @@
+import vue from '@vitejs/plugin-vue'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [vue()],
+  server:{
+    watch: { usePolling: true }, 
+    proxy: { '/api': 'http://backend:3000' }
+  }
+})
