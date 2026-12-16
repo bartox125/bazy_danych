@@ -85,12 +85,9 @@ Planowana struktura katalogów:
 
 ```text
 TutorFlow/
-├── frontend/              # Aplikacja Vue.js
-├── backend/               # REST API – Node.js + Express.js
-├── docs/
-│   ├── schemat-bazy.png   # Diagram UML bazy danych
-│   └── schemat-bazy.puml  # Źródło diagramu (PlantUML)
-├── docker-compose.yaml           # Konfiguracja Docker Compose
+├── frontend/          # Aplikacja Vue.js
+├── backend/           # REST API – Node.js + Express.js
+├── docker-compose.yaml       # Konfiguracja Docker Compose
 └── README.md
 ```
 
