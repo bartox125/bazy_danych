@@ -16,20 +16,20 @@ skinparam class {
 }
 
 class users <<table>> {
-  {field} <b>id</b> : INT <<PK>>
+  {field} <b>id</b> : INT <<PK, identity>>
   {field} email : TEXT <<unique>>
   {field} password_hash : TEXT
   {field} first_name : TEXT
   {field} last_name : TEXT
-  {field} role : TEXT
+  {field} role : user_role <<enum>>
   {field} balance : NUMERIC(10,2)
   ..
-  {field} role: student | tutor
+  {field} user_role: student | tutor
   {field} balance >= 0
 }
 
 class subjects <<table>> {
-  {field} <b>id</b> : INT <<PK>>
+  {field} <b>id</b> : INT <<PK, identity>>
   {field} name : TEXT <<unique>>
 }
 
@@ -42,7 +42,7 @@ class tutor_subjects <<table>> {
 }
 
 class availability <<table>> {
-  {field} <b>id</b> : INT <<PK>>
+  {field} <b>id</b> : INT <<PK, identity>>
   {field} tutor_id : INT <<FK>>
   {field} weekday : SMALLINT
   {field} start_time : TIME
@@ -52,11 +52,11 @@ class availability <<table>> {
 }
 
 class schedule <<table>> {
-  {field} <b>id</b> : INT <<PK>>
+  {field} <b>id</b> : INT <<PK, identity>>
   {field} tutor_id : INT <<FK>>
   {field} availability_id : INT [0..1] <<FK>>
   {field} starts_at : TIMESTAMPTZ
-  {field} status : TEXT
+  {field} status : schedule_status <<enum>>
   {field} student_id : INT [0..1] <<FK>>
   {field} subject_id : INT [0..1] <<FK>>
   {field} price : NUMERIC(10,2) [0..1]
@@ -64,19 +64,19 @@ class schedule <<table>> {
   {field} cancelled_at : TIMESTAMPTZ [0..1]
   {field} cancelled_by : INT [0..1] <<FK>>
   ..
-  {field} status: free | booked | completed | cancelled
+  {field} schedule_status: free | booked | completed | cancelled
   {field} unique (tutor_id, starts_at), gdy status inny niż cancelled
 }
 
 class payments <<table>> {
-  {field} <b>id</b> : BIGINT <<PK>>
+  {field} <b>id</b> : BIGINT <<PK, identity>>
   {field} user_id : INT <<FK>>
-  {field} type : TEXT
+  {field} type : payment_type <<enum>>
   {field} amount : NUMERIC(10,2)
   {field} schedule_id : INT [0..1] <<FK>>
   {field} created_at : TIMESTAMPTZ
   ..
-  {field} type: deposit | charge | refund
+  {field} payment_type: deposit | charge | refund
   {field} charge ujemne, deposit i refund dodatnie
   {field} unique (schedule_id, type)
 }
