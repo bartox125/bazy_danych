@@ -80,10 +80,12 @@ Każda ramka to jedna tabela i ma trzy części:
 |---|---|
 | **pogrubiona nazwa** | Kolumna należy do klucza głównego |
 | `«PK»` | Klucz główny: jednoznacznie wskazuje wiersz |
+| `«PK, identity»` | Klucz główny generowany automatycznie (`GENERATED ALWAYS AS IDENTITY`) |
 | `«FK»` | Klucz obcy: wskazuje wiersz w innej tabeli |
 | `«PK, FK»` | Kolumna jest częścią klucza głównego i zarazem kluczem obcym |
 | `«unique»` | Wartość nie może się powtórzyć w tabeli |
 | `unique (a, b)` | Nie może się powtórzyć para wartości |
+| `«enum»` | Typ wyliczeniowy PostgreSQL (`ENUM`) o stałym zestawie wartości |
 | `[0..1]` przy kolumnie | Kolumna może być pusta (`NULL`); pozostałe są wymagane |
 
 ### Linie między tabelami
