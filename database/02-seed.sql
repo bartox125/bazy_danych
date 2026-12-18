@@ -1,0 +1,1 @@
+insert into subjects(name) values('matematyka');
