@@ -306,3 +306,54 @@ Skuteczność indeksów porównamy przez `EXPLAIN ANALYZE` przed ich dodaniem i 
 * Stałych rezerwacji ucznia: cykliczna jest dostępność korepetytora, a każdą lekcję uczeń rezerwuje osobno.
 * Wypłat dla korepetytorów: zarobki są tylko obliczane z zakończonych lekcji.
 * Pełnego dziennika zmian: zapisywane są tylko daty rezerwacji i odwołania oraz osoba odwołująca.
+
+# 4. API
+
+Backend udostępnia REST API w formacie JSON pod adresem `/api`. Endpointy oznaczone rolą wymagają nagłówka `Authorization: Bearer <token>`, a token zwraca logowanie. Identyfikator użytkownika backend zawsze odczytuje z tokenu, nigdy z treści żądania. Błąd ma postać `{ "error": "komunikat" }`.
+
+Tworzenie harmonogramu i oznaczanie lekcji jako `completed` nie mają endpointów. Backend wykonuje je automatycznie co godzinę (rozdział 3.3).
+
+### Konto
+
+| Metoda | Endpoint | Rola | Opis |
+|---|---|---|---|
+| `POST` | `/api/auth/register` | — | Rejestracja: `email`, `password`, `first_name`, `last_name`, `role` |
+| `POST` | `/api/auth/login` | — | Logowanie, zwraca token JWT |
+| `GET` | `/api/users/me` | zalogowany | Dane konta i aktualne saldo |
+| `PATCH` | `/api/users/me` | zalogowany | Zmiana imienia i nazwiska |
+
+### Wyszukiwanie korepetytorów
+
+| Metoda | Endpoint | Rola | Opis |
+|---|---|---|---|
+| `GET` | `/api/subjects` | — | Lista przedmiotów |
+| `GET` | `/api/tutors?subject_id=&max_price=` | — | Korepetytorzy, którzy uczą przedmiotu, mieszczą się w cenie i mają wolne terminy |
+| `GET` | `/api/tutors/:id` | — | Profil korepetytora z przedmiotami i stawkami |
+| `GET` | `/api/tutors/:id/schedule` | — | Przyszłe wolne terminy korepetytora |
+
+### Oferta i dostępność korepetytora
+
+| Metoda | Endpoint | Rola | Opis |
+|---|---|---|---|
+| `PUT` | `/api/tutors/me/subjects/:subjectId` | korepetytor | Dodanie przedmiotu lub zmiana stawki: `hourly_rate` |
+| `DELETE` | `/api/tutors/me/subjects/:subjectId` | korepetytor | Usunięcie przedmiotu z oferty |
+| `GET` | `/api/tutors/me/availability` | korepetytor | Własna dostępność tygodniowa |
+| `POST` | `/api/tutors/me/availability` | korepetytor | Dodanie cyklicznego slotu: `weekday`, `start_time` |
+| `DELETE` | `/api/tutors/me/availability/:id` | korepetytor | Usunięcie slotu i odwołanie jego wolnych terminów |
+
+### Harmonogram i rezerwacje
+
+| Metoda | Endpoint | Rola | Opis |
+|---|---|---|---|
+| `GET` | `/api/schedule/me?status=` | zalogowany | Lekcje i terminy użytkownika, także historia |
+| `POST` | `/api/schedule` | korepetytor | Dodanie jednorazowego wolnego terminu: `starts_at` |
+| `POST` | `/api/schedule/:id/book` | uczeń | Rezerwacja i pobranie opłaty: `subject_id` |
+| `POST` | `/api/schedule/:id/cancel` | uczeń, korepetytor | Odwołanie lekcji lub wolnego terminu, ze zwrotem, jeśli lekcja była opłacona |
+| `POST` | `/api/schedule/:id/reschedule` | uczeń, korepetytor | Przełożenie lekcji na inny termin: `new_schedule_id` |
+
+### Saldo
+
+| Metoda | Endpoint | Rola | Opis |
+|---|---|---|---|
+| `GET` | `/api/payments` | zalogowany | Historia operacji na saldzie |
+| `POST` | `/api/payments/deposit` | uczeń | Wirtualna wpłata na saldo: `amount` |
