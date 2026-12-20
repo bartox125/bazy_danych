@@ -9,8 +9,7 @@ W etapach 3 i 4 osoby z frontendu dostają też po jednym zadaniu bazodanowym.
 
 ## Zasady
 
-- **Na początku etapu** ustalamy, jak wygląda JSON każdego nowego endpointu. Frontend pracuje wtedy na danych testowych wpisanych w kodzie i nie czeka na backend.
-- **Każdy pracuje na własnej gałęzi** i we własnych plikach. Przed scaleniem z `main` ktoś drugi przegląda zmiany.
+- **Każdy pracuje na własnej gałęzi** i we własnych plikach. Przed scaleniem z `main` ktoś drugi przegląda zmiany (pull request).
 
 ## Podsumowanie
 

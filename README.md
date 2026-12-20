@@ -87,7 +87,7 @@ Planowana struktura katalogów:
 TutorFlow/
 ├── frontend/          # Aplikacja Vue.js
 ├── backend/           # REST API – Node.js + Express.js
-|── database           # sprypty inicjujące bazę danych
+├── database           # skrypty inicjujące bazę danych
 ├── docker-compose.yaml       # Konfiguracja Docker Compose
 └── README.md
 ```
@@ -107,7 +107,9 @@ TutorFlow/
 
 ## Jak uruchomić
 
-Zmień nazwę z .env.example na .env, włącz Dockera, wykonaj docker compose up --build w katalagu z projektem, otwórz http://localhost:5173.
+Zmień nazwę z .env.example na .env, włącz Dockera, wykonaj docker compose up --build w katalogu z projektem, otwórz http://localhost:5173.
+
+Po każdej zmianie plików w database/ trzeba uruchomić docker compose down -v, inaczej skrypty się nie wykonają.
 
 ## Zespół
 
