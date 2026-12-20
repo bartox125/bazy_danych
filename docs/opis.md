@@ -309,7 +309,7 @@ Skuteczność indeksów porównamy przez `EXPLAIN ANALYZE` przed ich dodaniem i 
 
 # 4. API
 
-Backend udostępnia REST API w formacie JSON pod adresem `/api`. Endpointy oznaczone rolą wymagają nagłówka `Authorization: Bearer <token>`, a token zwraca logowanie. Identyfikator użytkownika backend zawsze odczytuje z tokenu, nigdy z treści żądania. Błąd ma postać `{ "error": "komunikat" }`.
+Backend udostępnia REST API w formacie JSON pod adresem `/api`. Kolumna „Rola” mówi, kto może wywołać endpoint. Kreska (—) oznacza endpoint dostępny bez logowania. Pozostałe wymagają nagłówka `Authorization: Bearer <token>`, a token zwraca logowanie. Identyfikator użytkownika backend zawsze odczytuje z tokenu, nigdy z treści żądania. Błąd ma postać `{ "error": "komunikat" }`.
 
 Tworzenie harmonogramu i oznaczanie lekcji jako `completed` nie mają endpointów. Backend wykonuje je automatycznie co godzinę (rozdział 3.3).
 
@@ -319,8 +319,8 @@ Tworzenie harmonogramu i oznaczanie lekcji jako `completed` nie mają endpointó
 |---|---|---|---|
 | `POST` | `/api/auth/register` | — | Rejestracja: `email`, `password`, `first_name`, `last_name`, `role` |
 | `POST` | `/api/auth/login` | — | Logowanie, zwraca token JWT |
-| `GET` | `/api/users/me` | zalogowany | Dane konta i aktualne saldo |
-| `PATCH` | `/api/users/me` | zalogowany | Zmiana imienia i nazwiska |
+| `GET` | `/api/users/me` | uczeń, korepetytor | Dane konta i aktualne saldo |
+| `PATCH` | `/api/users/me` | uczeń, korepetytor | Zmiana imienia i nazwiska |
 
 ### Wyszukiwanie korepetytorów
 
@@ -345,7 +345,7 @@ Tworzenie harmonogramu i oznaczanie lekcji jako `completed` nie mają endpointó
 
 | Metoda | Endpoint | Rola | Opis |
 |---|---|---|---|
-| `GET` | `/api/schedule/me?status=` | zalogowany | Lekcje i terminy użytkownika, także historia |
+| `GET` | `/api/schedule/me?status=` | uczeń, korepetytor | Lekcje i terminy użytkownika, także historia |
 | `POST` | `/api/schedule` | korepetytor | Dodanie jednorazowego wolnego terminu: `starts_at` |
 | `POST` | `/api/schedule/:id/book` | uczeń | Rezerwacja i pobranie opłaty: `subject_id` |
 | `POST` | `/api/schedule/:id/cancel` | uczeń, korepetytor | Odwołanie lekcji lub wolnego terminu, ze zwrotem, jeśli lekcja była opłacona |
@@ -355,5 +355,5 @@ Tworzenie harmonogramu i oznaczanie lekcji jako `completed` nie mają endpointó
 
 | Metoda | Endpoint | Rola | Opis |
 |---|---|---|---|
-| `GET` | `/api/payments` | zalogowany | Historia operacji na saldzie |
+| `GET` | `/api/payments` | uczeń, korepetytor | Historia operacji na saldzie |
 | `POST` | `/api/payments/deposit` | uczeń | Wirtualna wpłata na saldo: `amount` |

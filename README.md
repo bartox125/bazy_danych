@@ -87,6 +87,7 @@ Planowana struktura katalogów:
 TutorFlow/
 ├── frontend/          # Aplikacja Vue.js
 ├── backend/           # REST API – Node.js + Express.js
+|── database           # sprypty inicjujące bazę danych
 ├── docker-compose.yaml       # Konfiguracja Docker Compose
 └── README.md
 ```
