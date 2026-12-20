@@ -30,7 +30,7 @@ W etapach 3 i 4 osoby z frontendu dostają też po jednym zadaniu bazodanowym.
 - `CREATE EXTENSION pgcrypto` do haseł.
 - Typy `ENUM`: `user_role`, `schedule_status`, `payment_type`.
 - Sześć tabel według diagramu: klucze główne i obce, `NOT NULL`, proste `CHECK` (np. `balance >= 0`, `hourly_rate > 0`, `weekday` od 1 do 7).
-- **Pierwszego dnia** tabele `users` i `payments`, żeby B2 i B3 mogli zacząć.
+- **Jak najszybciej** tabele `users` i `payments`, żeby B2 i B3 mogli zacząć.
 - Po schemacie: helper `tx()` do transakcji i wspólna obsługa błędów, która zamienia kody błędów PostgreSQL na kody HTTP (`23505` na 409, `23514` i `P0001` na 400).
 - *Gotowe, gdy* po `down -v` i `up` polecenie `\dt` pokazuje 6 tabel.
 
